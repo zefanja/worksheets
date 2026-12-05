@@ -333,7 +333,6 @@ const TF=[
  ['Ein Dreieck kann zwei rechte Winkel haben.',0,'90° + 90° = 180° – für den dritten Winkel bliebe nichts übrig.'],
  [`Ein Dreieck mit α = ${fr(1,2)} eines rechten Winkels und β = ${fr(1,3)} eines gestreckten Winkels gibt es.`,1,'α = 45°, β = 60°, also γ = 75°. Summe 180°.'],
  ['Die Seitenhalbierende verbindet eine Ecke mit dem Mittelpunkt der gegenüberliegenden Seite.',1,'Genau so ist sie definiert.'],
- ['Im rechtwinkligen Dreieck schneiden sich die drei Höhen im Scheitel des rechten Winkels.',1,'Die beiden Katheten sind selbst Höhen.'],
  ['Halbiert man die Grundseite eines Dreiecks und behält die Höhe, halbiert sich auch der Flächeninhalt.',1,'A = g · h : 2 – g halb, also A halb.'],
  ['Sind alle drei Winkel gegeben, ist das Dreieck eindeutig konstruierbar.',0,'WWW ist kein Kongruenzsatz: Die Dreiecke können verschieden groß sein.']
 ];
@@ -360,7 +359,6 @@ const GR=[
  ['Konstruiere ein Dreieck mit a = 6 cm, b = 7 cm, c = 8 cm und alle drei Seitenhalbierenden.','Die Seitenhalbierenden schneiden sich in einem Punkt S. Kontrolle: s<sub>c</sub> ≈ 5,1 cm.'],
  ['Konstruiere im Dreieck aus Aufgabe 3 die Höhe h<sub>c</sub> und miss sie.','h<sub>c</sub> ≈ 5,1 cm. Rechten Winkel markieren!'],
  ['Konstruiere das Dreieck c = 6 cm; α = 110°; b = 4 cm und die Höhe h<sub>c</sub>.','Das Dreieck ist stumpfwinklig, deshalb liegt h<sub>c</sub> außerhalb: c über A hinaus verlängern. h<sub>c</sub> ≈ 3,8 cm.'],
- ['Konstruiere in einem rechtwinkligen Dreieck (a = 4 cm, b = 3 cm, γ = 90°) alle drei Höhen.','h<sub>a</sub> = b und h<sub>b</sub> = a (die Katheten), h<sub>c</sub> = 2,4 cm. Alle schneiden sich in C.']
 ];
 document.getElementById('grundBox').innerHTML=GR.map(([q,s],i)=>card(i+1,`<span>${q}</span>`,s)).join('');
 
@@ -372,7 +370,6 @@ const AR=[
  [`g = <span class="mx">4${fr(1,2)}</span> cm; h = <span class="mx">2${fr(2,3)}</span> cm`,`A = ${fr(1,2)}·${fr(9,2)}·${fr(8,3)} = ${fr(72,12)} = 6 cm²`],
  ['A = 36 cm²; g = 9 cm; gesucht: h','h = 2 · 36 cm² : 9 cm = 8 cm'],
  ['A = 15 m²; h = 6 m; gesucht: g','g = 2 · 15 m² : 6 m = 5 m'],
- ['Rechtwinkliges Dreieck mit den Katheten 6 cm und 8 cm','Eine Kathete ist Grundseite, die andere Höhe: A = 6 · 8 : 2 = 24 cm²'],
  ['Ein Dreieck hat g = 10 cm und A = 35 cm². Wie verändert sich A, wenn man h verdoppelt?','h = 7 cm → 14 cm, A = 10 · 14 : 2 = 70 cm² – der Flächeninhalt verdoppelt sich.']
 ];
 document.getElementById('areaBox').innerHTML=AR.map(([q,s],i)=>card(L[i],`<span>${q}</span>`,s)).join('');
