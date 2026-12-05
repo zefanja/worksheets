@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Übung: Brüche und Dreiecke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhiges, klares Arbeitsheft für Klasse 6 – laut genug für den Beamer
+   IDEA: ein kariertes Matheheft mit rotem Rand, Lösungen wie unter dem Abdeckblatt
+   PICTURE: Konstruktionsskizzen in Heftoptik, Bruch-Generator als „Tafel“
+   COLOUR and TYPE: Heftweiß/Karo, Füller-Blau als Hauptfarbe, Korrekturrot als Akzent; Lexend
+   LAYOUT: Kapitelleiste oben, Kapitel als Heftseiten untereinander, Aufgaben im Raster */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#10151f);--paper:light-dark(#ffffff,#18202d);--grid:light-dark(#dfe7f3,#243044);--ink:light-dark(#18233a,#e6ecf6);--mute:light-dark(#5a6680,#9aa8c0);--blue:light-dark(#1f4fb8,#7ea6ff);--red:light-dark(#d23b2f,#ff7a6e);--sol:light-dark(#eef4ff,#1d2a42);--line:light-dark(#c9d4e6,#2f3d55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.1;font-size:.95em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.mx{display:inline-flex;align-items:center;white-space:nowrap}
+.op{margin:0 .35em}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.nav,.gen,.tools{display:none!important}body{background:#fff}.sheet{box-shadow:none;break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(24px,3vw,40px)}
+.hero .in{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+.hero p{max-width:60ch;opacity:.92;margin:.8em 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{border:2px solid currentColor;background:transparent;color:inherit;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600}
+.btn.solid{background:#fff;color:var(--blue);border-color:#fff}
+.hero svg{width:100%;height:auto;max-height:260px}
+@media(max-width:700px){.hero .in{grid-template-columns:1fr}.hero svg{max-height:200px}}
+</style>
+<header class="hero">
+  <div class="in">
+    <div>
+      <h1>Übungsheft: Brüche und Dreiecke</h1>
+      <p>Alle Aufgabentypen der Klassenarbeit zum Üben – mit Lösungsweg zum Aufdecken. Erst selbst rechnen oder konstruieren, dann vergleichen!</p>
+      <div class="tools">
+        <button class="btn solid" id="allSol" type="button">Alle Lösungen zeigen</button>
+      </div>
+    </div>
+    <svg viewBox="0 0 360 230" role="img" aria-label="Dreieck mit Höhe, Seitenhalbierender und Bruch">
+      <g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+        <path d="M40 200 L320 200 L230 40 Z" fill="rgba(255,255,255,.12)"/>
+        <path d="M230 40 L230 200" stroke-dasharray="7 6"/>
+        <path d="M218 200 A12 12 0 0 1 230 188" stroke-width="2"/>
+        <path d="M230 40 L180 200" stroke="#ffd2cc" stroke-width="2.5"/>
+      </g>
+      <circle cx="225.8" cy="195.8" r="2.4" fill="#fff"/>
+      <circle cx="180" cy="200" r="4.5" fill="#ffd2cc"/>
+      <g fill="#fff" font-family="Lexend,sans-serif" font-size="18">
+        <text x="22" y="218">A</text><text x="326" y="218">B</text><text x="236" y="36">C</text>
+        <text x="238" y="130" font-size="16">h<tspan baseline-shift="sub" font-size="11">c</tspan></text>
+        <text x="150" y="130" font-size="16" fill="#ffd2cc">s<tspan baseline-shift="sub" font-size="11">c</tspan></text>
+      </g>
+      <g fill="#fff" font-family="Lexend,sans-serif" font-size="26" font-weight="700">
+        <text x="40" y="70">3</text><path d="M34 80 H64" stroke="#fff" stroke-width="3"/><text x="40" y="108">4</text>
+        <text x="76" y="94" font-size="24">:</text>
+        <text x="98" y="70">9</text><path d="M92 80 H122" stroke="#fff" stroke-width="3"/><text x="98" y="108">8</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:4px;max-width:1180px;margin:auto;padding:8px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
+.nav a:hover{background:var(--sol)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav"><div class="scroll">
+  <a href="#brueche">1 Bruchrechnung</a><a href="#generator">Aufgaben-Generator</a><a href="#wahr">2 Wahr oder falsch</a>
+  <a href="#dreiecke">3 Dreiecke konstruieren</a><a href="#grund">4 Grundkonstruktionen</a>
+  <a href="#flaeche">5 Flächeninhalt</a><a href="#text">6 Textaufgaben</a>
+</div></nav>
+
+<style>
+main{max-width:1180px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,12px) 60px;display:grid;gap:clamp(22px,3vw,36px)}
+.sheet{position:relative;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-radius:14px;padding:clamp(18px,3vw,34px) clamp(16px,3vw,34px) clamp(18px,3vw,34px) clamp(30px,5vw,64px);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(20,40,90,.35)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:clamp(18px,3.4vw,44px);width:2px;background:var(--red);opacity:.7}
+.sheet h2{font-size:clamp(24px,3vw,32px);color:var(--blue)}
+.lead{color:var(--mute);margin:.4em 0 1.2em;max-width:70ch}
+.sheet h3{font-size:19px;margin:1.4em 0 .7em}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.t{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.t .q{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:48px}
+.t .n{color:var(--red);font-weight:600;margin-right:4px}
+.sbtn{margin-top:6px;border:1px solid var(--line);background:transparent;color:var(--blue);border-radius:8px;padding:6px 10px;min-height:40px;font-size:15px}
+.sol{display:none;margin-top:8px;background:var(--sol);border-radius:8px;padding:8px 10px;color:var(--blue);overflow-x:auto}
+.sol.on{display:block}
+.sol .step{display:flex;align-items:center;flex-wrap:wrap;gap:2px;padding:2px 0}
+.hint{font-size:14px;color:var(--mute);margin-top:4px}
+</style>
+<main>
+
+<section class="sheet" id="brueche">
+  <h2>1 Bruchrechnung</h2>
+  <p class="lead">Berechne und kürze das Ergebnis so weit wie möglich. Unechte Brüche als gemischte Zahl angeben. Merke: Plus und Minus brauchen einen <b>Hauptnenner</b>, beim Teilen wird mit dem <b>Kehrwert</b> malgenommen.</p>
+  <div id="fracSets"></div>
+</section>
+
+<style>
+.gen{background:var(--blue);color:#fff;background-image:none}
+.gen::before{background:#fff}
+.gen h2{color:#fff}.gen .lead{color:#dfe8ff}
+.gen .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gen select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;padding:6px 10px}
+.gen select option{color:#18233a}
+.board{margin-top:18px;min-height:150px;display:flex;align-items:center;justify-content:center;font-size:clamp(30px,6vw,52px);font-weight:600;background:rgba(0,0,0,.18);border-radius:12px;padding:18px;flex-wrap:wrap}
+.gen .sol{background:rgba(255,255,255,.95);color:#1f4fb8;font-size:clamp(17px,2.4vw,22px)}
+</style>
+<section class="sheet gen" id="generator">
+  <h2>Aufgaben-Generator für die Tafel</h2>
+  <p class="lead">Immer neue Bruchaufgaben – ideal für den Beamer oder als Schnellstarter.</p>
+  <div class="row">
+    <label for="gOp" style="font-weight:600">Rechenart</label>
+    <select id="gOp">
+      <option value="+">Addition</option><option value="-">Subtraktion</option>
+      <option value="*">Multiplikation</option><option value=":">Division</option>
+      <option value="m">Gemischte Zahlen (alle Rechenarten)</option><option value="x" selected>Bunt gemischt</option>
+    </select>
+    <button class="btn solid" id="gNew" type="button">Neue Aufgabe</button>
+    <button class="btn" id="gSol" type="button">Lösung zeigen</button>
+  </div>
+  <div class="board" id="gBoard"></div>
+  <div class="sol" id="gSolBox"></div>
+</section>
+
+<section class="sheet" id="wahr">
+  <h2>2 Wahr oder falsch?</h2>
+  <p class="lead">Entscheide zuerst und begründe kurz. Dann tippe auf die Karte.</p>
+  <div class="tasks" id="tfBox"></div>
+</section>
+
+<style>
+.tri td,.tri th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tri{width:100%;border-collapse:collapse;background:var(--paper);border-radius:10px;overflow:hidden}
+.tri th{background:var(--sol);font-size:15px}
+.tri .sbtn{margin:0}
+.tri .sol{margin:6px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:6px}
+.fact{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:10px 12px;font-size:15px}
+.fact b{display:block;color:var(--blue);font-size:16px}
+</style>
+<section class="sheet" id="dreiecke">
+  <h2>3 Dreiecke konstruieren</h2>
+  <p class="lead">Fertige zuerst eine Planfigur an und markiere die gegebenen Stücke farbig. Konstruiere dann und beantworte: Welche Dreiecksart (nach Seiten <i>und</i> Winkeln)? Welcher Kongruenzsatz?</p>
+  <div class="facts">
+    <div class="fact"><b>Dreiecksungleichung</b>Zwei Seiten zusammen müssen länger sein als die dritte.</div>
+    <div class="fact"><b>Winkelsumme</b>α + β + γ = 180°</div>
+    <div class="fact"><b>Kongruenzsätze</b>SSS · SWS · WSW · SsW (Winkel liegt der größeren Seite gegenüber)</div>
+    <div class="fact"><b>Dreiecksarten</b>Seiten: unregelmäßig, gleichschenklig, gleichseitig · Winkel: spitz-, recht-, stumpfwinklig</div>
+  </div>
+  <table class="tri stack" id="triBox">
+    <thead><tr><th>Nr.</th><th>Gegeben</th><th>Lösung</th></tr></thead><tbody></tbody>
+  </table>
+</section>
+
+<style>
+.cons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px}
+.con{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:14px;align-items:start}
+.con h3{margin:0 0 6px;color:var(--blue)}
+.con ol{margin:0;padding-left:1.2em;font-size:15.5px}
+.con li{margin:3px 0}
+.con svg{width:100%;height:auto;background:var(--sol);border-radius:10px}
+.con svg .k{fill:none;stroke:var(--ink);stroke-width:2.2}
+.con svg .a{fill:none;stroke:var(--mute);stroke-width:1.4;stroke-dasharray:4 3}
+.con svg .r{fill:none;stroke:var(--red);stroke-width:2.6}
+.con svg .d{fill:var(--red)}
+.con svg .p{fill:var(--ink)}
+.con svg text{fill:var(--ink);font:600 13px Lexend,sans-serif}
+@media(max-width:520px){.con{grid-template-columns:1fr}.con svg{max-width:260px}}
+</style>
+<section class="sheet" id="grund">
+  <h2>4 Grundkonstruktionen</h2>
+  <p class="lead">Konstruiere nur mit Zirkel und Lineal (Geodreieck nur zum Zeichnen von Strecken). Die Kreisbögen bleiben stehen – sie zeigen, dass konstruiert wurde.</p>
+  <div class="cons">
+    <div class="con">
+      <div><h3>Mittelsenkrechte</h3><ol>
+        <li>Zeichne die Strecke AB.</li>
+        <li>Zirkel weiter als die halbe Strecke öffnen.</li>
+        <li>Kreisbögen um A und um B (gleicher Radius) über und unter der Strecke.</li>
+        <li>Die beiden Schnittpunkte verbinden – fertig. Sie schneidet AB im Mittelpunkt M im rechten Winkel.</li></ol></div>
+      <svg viewBox="0 0 200 170" aria-label="Mittelsenkrechte"><path class="a" d="M111.0 48.2 A80 80 0 0 0 85.4 19.1 M85.4 150.9 A80 80 0 0 0 111.0 121.8 M114.6 19.1 A80 80 0 0 0 89.0 48.2 M89.0 121.8 A80 80 0 0 0 114.6 150.9"/><path class="k" d="M40 85 H160"/><path class="r" d="M100 15 V155"/><path class="r" d="M112.0 85.0 A12 12 0 0 0 100.0 73.0" stroke-width="1.6"/><circle class="d" cx="103.8" cy="81.2" r="2.2"/><circle class="p" cx="100.0" cy="32.1" r="2.5"/><circle class="p" cx="100.0" cy="137.9" r="2.5"/><circle class="p" cx="40" cy="85" r="3"/><circle class="p" cx="160" cy="85" r="3"/><text x="28" y="104">A</text><text x="160" y="104">B</text><text x="84" y="104">M</text></svg>
+    </div>
+    <div class="con">
+      <div><h3>Winkelhalbierende</h3><ol>
+        <li>Kreisbogen um den Scheitel S – er schneidet beide Schenkel.</li>
+        <li>Um beide Schnittpunkte Kreisbögen mit gleichem Radius, bis sie sich schneiden.</li>
+        <li>S mit diesem Schnittpunkt verbinden. Beide Teilwinkel sind gleich groß.</li></ol></div>
+      <svg viewBox="0 0 200 170" aria-label="Winkelhalbierende"><path class="k" d="M30 150 L195.0 150.0 M30 150 L126.4 35.1"/><path class="a" d="M99.3 159.7 A70 70 0 0 0 67.1 90.6 M137.6 114.1 A52 52 0 0 0 112.9 99.6 M121.9 118.9 A52 52 0 0 0 126.7 90.6"/><path class="r" d="M30 150 L184.1 78.2"/><circle class="p" cx="100.0" cy="150.0" r="2.5"/><circle class="p" cx="75.0" cy="96.4" r="2.5"/><circle class="p" cx="126.3" cy="105.1" r="2.5"/><circle class="p" cx="30" cy="150" r="3"/><text x="14" y="166">S</text><text x="77.2" y="144.6" font-size="11">α/2</text><text x="63.9" y="123.9" font-size="11">α/2</text></svg>
+    </div>
+    <div class="con">
+      <div><h3>Seitenhalbierende</h3><ol>
+        <li>Konstruiere den Mittelpunkt einer Seite (wie bei der Mittelsenkrechten).</li>
+        <li>Verbinde ihn mit der gegenüberliegenden Ecke.</li>
+        <li>Alle drei Seitenhalbierenden schneiden sich im <b>Schwerpunkt S</b>. Dort kann man ein Papp-Dreieck auf einer Bleistiftspitze balancieren.</li></ol></div>
+      <svg viewBox="0 0 200 230" aria-label="Seitenhalbierende und Schwerpunkt"><path class="a" d="M112.5 100.4 A105 105 0 0 0 90.0 71.7 M115.0 71.7 A105 105 0 0 0 92.5 100.4 M90.0 228.3 A105 105 0 0 0 112.5 199.6 M92.5 199.6 A105 105 0 0 0 115.0 228.3"/><path class="a" d="M102.5 85.0 L102.5 215.0"/><path class="k" d="M20 150 L185 150 L120 25 Z"/><path class="r" d="M120 25 L102.5 150.0 M20 150 L152.5 87.5 M185 150 L70.0 87.5"/><circle class="d" cx="108.3" cy="108.3" r="4"/><circle class="p" cx="102.5" cy="150.0" r="2.5"/><circle class="p" cx="152.5" cy="87.5" r="2.5"/><circle class="p" cx="70.0" cy="87.5" r="2.5"/><text x="8" y="166">A</text><text x="184" y="166">B</text><text x="124" y="20">C</text><text x="116" y="134">S</text><text x="110.5" y="166" font-size="11">M<tspan font-size="8" dy="2">c</tspan></text></svg>
+    </div>
+    <div class="con">
+      <div><h3>Höhe (Lot fällen)</h3><ol>
+        <li>Kreisbogen um die Ecke C, der die gegenüberliegende Seite (ggf. verlängert) zweimal schneidet.</li>
+        <li>Um beide Schnittpunkte Kreisbögen mit gleichem Radius auf der anderen Seite.</li>
+        <li>C mit dem Schnittpunkt verbinden. Rechten Winkel kennzeichnen!</li>
+        <li>Die Höhe h<sub>c</sub> ist der Abstand von C zur Seite c. Im stumpfwinkligen Dreieck kann sie außerhalb liegen.</li></ol></div>
+      <svg viewBox="0 0 200 200" aria-label="Höhe im Dreieck"><path class="a" d="M84.3 113.9 A100 100 0 0 0 114.0 123.7 M146.0 123.7 A100 100 0 0 0 175.7 113.9 M118.1 171.5 A55 55 0 0 0 140.0 156.4 M120.0 156.4 A55 55 0 0 0 141.9 171.5"/><path class="k" d="M20 120 L185 120 L130 25 Z"/><path class="r" d="M130 25 V120"/><path class="a" d="M130 120 V165.3"/><path class="r" d="M130.0 108.0 A12 12 0 0 0 118.0 120.0" stroke-width="1.6"/><circle class="d" cx="126.2" cy="116.2" r="2.2"/><circle class="p" cx="98.8" cy="120" r="2.5"/><circle class="p" cx="161.2" cy="120" r="2.5"/><circle class="p" cx="130.0" cy="165.3" r="2.5"/><text x="8" y="138">A</text><text x="186" y="138">B</text><text x="134" y="20">C</text><text x="136" y="80">h<tspan font-size="9" dy="3">c</tspan></text></svg>
+    </div>
+  </div>
+  <h3>Übungsaufträge</h3>
+  <div class="tasks" id="grundBox"></div>
+</section>
+
+<section class="sheet" id="flaeche">
+  <h2>5 Flächeninhalt von Dreiecken</h2>
+  <p class="lead">A = g · h : 2 &nbsp;– die Höhe steht immer senkrecht auf der Grundseite. Umgekehrt gilt: h = 2 · A : g und g = 2 · A : h.</p>
+  <div class="tasks" id="areaBox"></div>
+</section>
+
+<style>
+.texts{display:grid;gap:12px}
+.texts .t p{margin:.2em 0 .5em;max-width:75ch}
+.texts .t ol{margin:0;padding-left:1.3em}
+.texts .t h3{margin:0;font-size:18px;color:var(--blue)}
+</style>
+<section class="sheet" id="text">
+  <h2>6 Textaufgaben – mit Konstruktion lösen</h2>
+  <p class="lead">So gehst du vor: 1. Planfigur skizzieren und Gegebenes markieren · 2. Maßstab festlegen · 3. konstruieren · 4. messen und zurückrechnen · 5. Antwortsatz.</p>
+  <div class="texts" id="textBox"></div>
+</section>
+
+</main>
+
+<script>
+{
+/* ---------- Bruchrechnung ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const F=(n,d=1)=>{const g=gcd(n,d)||1;return{n:n/g,d:d/g}};
+const fr=(n,d)=>d===1?`<span>${n}</span>`:`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const mixed=f=>{if(f.d===1)return `<span>${f.n}</span>`;if(f.n<f.d)return fr(f.n,f.d);const w=Math.floor(f.n/f.d);return `<span class="mx">${w}${fr(f.n-w*f.d,f.d)}</span>`};
+const OPS={'+':'+','-':'−','*':'·',':':':'};
+const opH=o=>`<span class="op">${OPS[o]}</span>`;
+const eq='<span class="op">=</span>';
+function parseOperand(s){s=s.trim();let m;
+  if(m=s.match(/^(\d+) (\d+)\/(\d+)$/))return{w:+m[1],n:+m[2],d:+m[3],raw:true,mix:true};
+  if(m=s.match(/^(\d+)\/(\d+)$/))return{w:0,n:+m[1],d:+m[2]};
+  return{w:+s,n:0,d:1,int:true}}
+function parse(expr){const parts=expr.split(/ ([+\-*:]) /);const nums=[],ops=[];
+  parts.forEach((p,i)=>i%2?ops.push(p):nums.push(parseOperand(p)));return{nums,ops}}
+const imp=o=>({n:o.w*o.d+o.n,d:o.d});
+const showOperand=o=>o.int?`<span>${o.w}</span>`:o.mix?`<span class="mx">${o.w}${fr(o.n,o.d)}</span>`:fr(o.n,o.d);
+const showTask=expr=>{const{nums,ops}=parse(expr);return nums.map((o,i)=>(i?opH(ops[i-1]):'')+showOperand(o)).join('')};
+function solve(expr){
+  const{nums,ops}=parse(expr);const st=[];const im=nums.map(imp);
+  const anyMix=nums.some(o=>o.mix||(o.int&&ops.some(x=>x==='+'||x==='-')));
+  const join=(arr,os)=>arr.map((f,i)=>(i?opH(os[i-1]):'')+fr(f.n,f.d)).join('');
+  let res;
+  if(ops.every(o=>o==='+'||o==='-')){
+    if(nums.some(o=>o.mix||o.int))st.push(join(im,ops));
+    const L=im.reduce((a,f)=>lcm(a,f.d),1);const ex=im.map(f=>({n:f.n*L/f.d,d:L}));
+    if(im.some(f=>f.d!==L))st.push(join(ex,ops));
+    let s=ex[0].n;ops.forEach((o,i)=>s+=o==='+'?ex[i+1].n:-ex[i+1].n);
+    st.push(fr(s,L));res=F(s,L);
+    if(res.d!==L)st.push(fr(res.n,res.d));
+  }else{
+    const op=ops[0];const a=im[0],b=im[1];
+    if(nums.some(o=>o.mix))st.push(fr(a.n,a.d)+opH(op)+fr(b.n,b.d));
+    const c=op===':'?{n:b.d,d:b.n}:b;
+    if(op===':')st.push(fr(a.n,a.d)+opH('*')+fr(c.n,c.d)+'<span class="hint" style="margin-left:8px">(Kehrwert)</span>');
+    st.push(fr(`${a.n}·${c.n}`,`${a.d}·${c.d}`));
+    const pn=a.n*c.n,pd=a.d*c.d;res=F(pn,pd);
+    if(res.n!==pn)st.push(fr(pn,pd));
+    st.push(fr(res.n,res.d));
+  }
+  const last=mixed(res);if(res.n>res.d&&res.d!==1)st.push(last);
+  return `<div class="step">${showTask(expr)}${eq}${st.map((s,i)=>(i?eq:'')+s).join('')}</div>`;
+}
+const SETS=[
+ ['Addieren und Subtrahieren',['3/4 + 1/6','5/6 + 4/9','7/8 - 1/3','5/6 - 3/10','3/5 + 7/10 + 1/2','4/9 - 1/6']],
+ ['Gemischte Zahlen',['2 1/3 + 1 3/4','4 2/5 - 1 7/10','1 5/6 + 2 3/8','5 - 2 3/7','3 1/4 - 1 2/3','2 5/9 + 3 1/6']],
+ ['Multiplizieren',['3/4 * 2/9','5 * 7/10','8/15 * 5/12','1 1/2 * 2 2/3','2 1/4 * 1 1/9','3/7 * 14']],
+ ['Dividieren',['3/4 : 9/8','5/6 : 5','4 : 2/3','7/10 : 14/15','2 2/3 : 1 1/3','1 3/5 : 2 2/5']]
+];
+const L='abcdefghijklmnop';
+const card=(n,q,sol)=>`<div class="t"><div class="q"><span class="n">${n})</span>${q}</div><button class="sbtn" type="button">Lösung</button><div class="sol">${sol}</div></div>`;
+document.getElementById('fracSets').innerHTML=SETS.map(([h,arr])=>`<h3>${h}</h3><div class="tasks">${arr.map((e,i)=>card(L[i],showTask(e),solve(e))).join('')}</div>`).join('');
+
+/* ---------- Generator ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const dens=[2,3,4,5,6,8,9,10,12];
+const rp=()=>{const d=dens[R(0,dens.length-1)];return{n:R(1,d-1),d}};
+const pf=p=>{const f=F(p.n,p.d);return f};
+function genExpr(op){
+  if(op==='x')op=['+','-','*',':','m'][R(0,4)];
+  let mix=false;if(op==='m'){mix=true;op=['+','-','*',':'][R(0,3)]}
+  for(let k=0;k<50;k++){
+    let a=pf(rp()),b=pf(rp());if(a.d===1||b.d===1)continue;
+    let wa=mix?R(1,4):0,wb=mix?R(1,3):0;
+    if(op==='*'&&!mix&&Math.random()<.3){wa=R(2,9);a={n:0,d:1}}
+    const A=wa*a.d+a.n,B=wb*b.d+b.n;
+    if(op==='-'&&A/a.d<=B/b.d)continue;
+    if(op==='+'&&a.d===b.d)continue;
+    const s=(w,f)=>f.n===0?`${w}`:w?`${w} ${f.n}/${f.d}`:`${f.n}/${f.d}`;
+    return `${s(wa,a)} ${op} ${s(wb,b)}`;
+  }
+  return '3/4 + 1/6';
+}
+const gB=document.getElementById('gBoard'),gS=document.getElementById('gSolBox'),gOp=document.getElementById('gOp'),gBtn=document.getElementById('gSol');
+function newG(){const e=genExpr(gOp.value);gB.innerHTML=showTask(e);gS.innerHTML=solve(e);gS.classList.remove('on');gBtn.textContent='Lösung zeigen'}
+document.getElementById('gNew').addEventListener('click',newG);
+gOp.addEventListener('change',newG);
+gBtn.addEventListener('click',()=>{const on=gS.classList.toggle('on');gBtn.textContent=on?'Lösung verbergen':'Lösung zeigen'});
+newG();
+
+/* ---------- Wahr / falsch ---------- */
+const TF=[
+ ['Multipliziert man eine natürliche Zahl mit einem echten Bruch, wird das Ergebnis kleiner als die Zahl.',1,'Man nimmt nur einen Teil der Zahl, z. B. 6 · ⅔ = 4.'],
+ [`${fr(3,4)} : ${fr(3,4)} = 0`,0,'Eine Zahl durch sich selbst ergibt 1.'],
+ ['Jeder Bruch lässt sich als gemischte Zahl schreiben.',0,'Nur unechte Brüche (Zähler größer als Nenner), z. B. ¾ nicht.'],
+ ['Ein Dreieck mit a = 5 cm, b = 6 cm und c = 12 cm lässt sich konstruieren.',0,'5 + 6 = 11 < 12 – die Dreiecksungleichung ist verletzt.'],
+ ['Ein Dreieck kann zwei rechte Winkel haben.',0,'90° + 90° = 180° – für den dritten Winkel bliebe nichts übrig.'],
+ [`Ein Dreieck mit α = ${fr(1,2)} eines rechten Winkels und β = ${fr(1,3)} eines gestreckten Winkels gibt es.`,1,'α = 45°, β = 60°, also γ = 75°. Summe 180°.'],
+ ['Die Seitenhalbierende verbindet eine Ecke mit dem Mittelpunkt der gegenüberliegenden Seite.',1,'Genau so ist sie definiert.'],
+ ['Im rechtwinkligen Dreieck schneiden sich die drei Höhen im Scheitel des rechten Winkels.',1,'Die beiden Katheten sind selbst Höhen.'],
+ ['Halbiert man die Grundseite eines Dreiecks und behält die Höhe, halbiert sich auch der Flächeninhalt.',1,'A = g · h : 2 – g halb, also A halb.'],
+ ['Sind alle drei Winkel gegeben, ist das Dreieck eindeutig konstruierbar.',0,'WWW ist kein Kongruenzsatz: Die Dreiecke können verschieden groß sein.']
+];
+document.getElementById('tfBox').innerHTML=TF.map(([q,w,why],i)=>card(i+1,`<span>${q}</span>`,`<b>${w?'Wahr':'Falsch'}.</b> ${why}`)).join('');
+
+/* ---------- Dreiecke ---------- */
+const TRI=[
+ ['a = 6 cm; b = 6 cm; c = 6 cm','gleichseitig, spitzwinklig (alle Winkel 60°) · SSS'],
+ ['a = 3 cm; b = 4 cm; c = 5 cm','unregelmäßig, rechtwinklig (γ = 90°) · SSS'],
+ ['b = 5 cm; c = 5 cm; α = 40°','gleichschenklig, spitzwinklig (β = γ = 70°) · SWS · a ≈ 3,4 cm'],
+ ['c = 6 cm; α = 30°; β = 30°','gleichschenklig (a = b ≈ 3,5 cm), stumpfwinklig (γ = 120°) · WSW'],
+ ['a = 4 cm; c = 6 cm; β = 120°','unregelmäßig, stumpfwinklig · SWS · b ≈ 8,7 cm'],
+ ['c = 7 cm; α = 90°; β = 45°','gleichschenklig-rechtwinklig (γ = 45°, b = 7 cm) · WSW'],
+ ['a = 7 cm; b = 5 cm; α = 70°','unregelmäßig, spitzwinklig (β ≈ 42°, γ ≈ 68°) · SsW (α liegt der größeren Seite gegenüber) · c ≈ 6,9 cm'],
+ ['a = 4 cm; b = 5 cm; c = 9 cm','<b>nicht konstruierbar:</b> 4 + 5 = 9 – die Dreiecksungleichung ist nicht erfüllt.'],
+ ['α = 50°; β = 60°; γ = 70°','<b>nicht eindeutig:</b> WWW ist kein Kongruenzsatz – es gibt unendlich viele verschieden große Dreiecke.']
+];
+document.querySelector('#triBox tbody').innerHTML=TRI.map(([g,s],i)=>`<tr><td>${i+1}</td><td>${g}</td><td><button class="sbtn" type="button">Lösung</button><div class="sol">${s}</div></td></tr>`).join('');
+
+/* ---------- Grundkonstruktionen: Aufträge ---------- */
+const GR=[
+ ['Zeichne eine 9 cm lange Strecke AB und konstruiere die Mittelsenkrechte.','M liegt bei 4,5 cm; Winkel zwischen Mittelsenkrechte und AB: 90°.'],
+ ['Zeichne einen Winkel von 130° und konstruiere die Winkelhalbierende.','Beide Teilwinkel sind 65° groß.'],
+ ['Konstruiere ein Dreieck mit a = 6 cm, b = 7 cm, c = 8 cm und alle drei Seitenhalbierenden.','Die Seitenhalbierenden schneiden sich in einem Punkt S. Kontrolle: s<sub>c</sub> ≈ 5,1 cm.'],
+ ['Konstruiere im Dreieck aus Aufgabe 3 die Höhe h<sub>c</sub> und miss sie.','h<sub>c</sub> ≈ 5,1 cm. Rechten Winkel markieren!'],
+ ['Konstruiere das Dreieck c = 6 cm; α = 110°; b = 4 cm und die Höhe h<sub>c</sub>.','Das Dreieck ist stumpfwinklig, deshalb liegt h<sub>c</sub> außerhalb: c über A hinaus verlängern. h<sub>c</sub> ≈ 3,8 cm.'],
+ ['Konstruiere in einem rechtwinkligen Dreieck (a = 4 cm, b = 3 cm, γ = 90°) alle drei Höhen.','h<sub>a</sub> = b und h<sub>b</sub> = a (die Katheten), h<sub>c</sub> = 2,4 cm. Alle schneiden sich in C.']
+];
+document.getElementById('grundBox').innerHTML=GR.map(([q,s],i)=>card(i+1,`<span>${q}</span>`,s)).join('');
+
+/* ---------- Flächeninhalt ---------- */
+const AR=[
+ ['g = 8 cm; h = 5 cm','A = 8 cm · 5 cm : 2 = 20 cm²'],
+ ['g = 12 m; h = 7,5 m','A = 12 m · 7,5 m : 2 = 45 m²'],
+ [`g = ${fr(3,4)} m; h = ${fr(2,3)} m`,`A = ${fr(1,2)}·${fr(3,4)}·${fr(2,3)} = ${fr(6,24)} = ${fr(1,4)} m²`],
+ [`g = <span class="mx">4${fr(1,2)}</span> cm; h = <span class="mx">2${fr(2,3)}</span> cm`,`A = ${fr(1,2)}·${fr(9,2)}·${fr(8,3)} = ${fr(72,12)} = 6 cm²`],
+ ['A = 36 cm²; g = 9 cm; gesucht: h','h = 2 · 36 cm² : 9 cm = 8 cm'],
+ ['A = 15 m²; h = 6 m; gesucht: g','g = 2 · 15 m² : 6 m = 5 m'],
+ ['Rechtwinkliges Dreieck mit den Katheten 6 cm und 8 cm','Eine Kathete ist Grundseite, die andere Höhe: A = 6 · 8 : 2 = 24 cm²'],
+ ['Ein Dreieck hat g = 10 cm und A = 35 cm². Wie verändert sich A, wenn man h verdoppelt?','h = 7 cm → 14 cm, A = 10 · 14 : 2 = 70 cm² – der Flächeninhalt verdoppelt sich.']
+];
+document.getElementById('areaBox').innerHTML=AR.map(([q,s],i)=>card(L[i],`<span>${q}</span>`,s)).join('');
+
+/* ---------- Textaufgaben ---------- */
+const TX=[
+ ['Wie breit ist der Fluss?','Mia und Ben stehen 80 m voneinander entfernt am geraden Ufer eines Flusses (Punkte A und B). Am anderen Ufer steht ein Baum C. Mia misst zwischen Ufer und Baum einen Winkel von 60°, Ben einen Winkel von 75°.',
+  ['Konstruiere das Dreieck ABC im Maßstab 1 cm ≙ 10 m.','Wie weit ist der Baum von Mia entfernt?','Wie breit ist der Fluss? (Tipp: Höhe!)'],
+  'AB = 8 cm, Winkel 60° in A und 75° in B (WSW). AC ≈ 10,9 cm → ca. 109 m. Die Flussbreite ist die Höhe von C auf AB: ≈ 9,5 cm → ca. 95 m.'],
+ ['Der Spielplatz-Brunnen','Auf einem Spielplatz stehen Schaukel, Rutsche und Sandkasten. Schaukel–Rutsche: 30 m, Rutsche–Sandkasten: 40 m, Sandkasten–Schaukel: 50 m. Ein Trinkbrunnen soll von allen drei Geräten gleich weit entfernt sein.',
+  ['Konstruiere das Dreieck im Maßstab 1 cm ≙ 5 m.','Konstruiere den Platz für den Brunnen. (Tipp: Mittelsenkrechte!)','Wie weit ist der Brunnen von jedem Gerät entfernt?'],
+  'Seiten 6 cm, 8 cm, 10 cm (SSS, rechtwinklig an der Rutsche). Die drei Mittelsenkrechten schneiden sich in einem Punkt – hier genau in der Mitte der 50-m-Seite. Abstand: 5 cm → 25 m zu jedem Gerät.'],
+ ['Das Spannseil am Mast','Ein senkrechter Fahnenmast wird mit einem 10 m langen Seil gesichert. Das Seil ist am Boden 6 m vom Mastfuß entfernt befestigt.',
+  ['Fertige eine Planfigur an und konstruiere im Maßstab 1 cm ≙ 1 m.','In welcher Höhe ist das Seil am Mast befestigt?','Welcher Kongruenzsatz gilt?'],
+  'Rechter Winkel am Mastfuß, Bodenstrecke 6 cm, Kreisbogen mit r = 10 cm um den Befestigungspunkt am Boden schneidet den Mast. Höhe: 8 cm → 8 m. SsW (der rechte Winkel liegt der längsten Seite gegenüber).'],
+ ['Das dreieckige Blumenbeet','Ein Beet hat die Form eines Dreiecks: Zwei Seiten sind 5 m und 6 m lang und schließen einen Winkel von 70° ein.',
+  ['Konstruiere das Beet im Maßstab 1 : 100.','Konstruiere die Höhe auf die 6-m-Seite und miss sie.','Berechne den Flächeninhalt. Ein Sack Erde reicht für 2 m². Wie viele Säcke braucht man?'],
+  'SWS: 5 cm und 6 cm mit 70° dazwischen. Höhe ≈ 4,7 cm → 4,7 m. A = 6 m · 4,7 m : 2 ≈ 14,1 m². 14,1 : 2 ≈ 7,05 → 8 Säcke.'],
+ ['Balancieren auf der Bleistiftspitze','Lea sägt ein dreieckiges Holzbrett mit den Seiten 12 cm, 15 cm und 18 cm aus. Sie möchte es auf einer Bleistiftspitze balancieren.',
+  ['Konstruiere das Brett im Maßstab 1 : 3.','Konstruiere den Punkt, an dem das Brett balanciert.','Wie weit ist dieser Punkt in Wirklichkeit von der Mitte der 18-cm-Seite entfernt?'],
+  'Seiten 4 cm, 5 cm, 6 cm (SSS). Der Balancepunkt ist der Schwerpunkt S – der Schnittpunkt der Seitenhalbierenden. Gemessen: S liegt ≈ 1,1 cm über der Mitte der 6-cm-Seite (ein Drittel der Seitenhalbierenden s ≈ 3,4 cm) → in Wirklichkeit ca. 3,4 cm.']
+];
+document.getElementById('textBox').innerHTML=TX.map(([h,p,qs,s],i)=>`<div class="t"><h3>${i+1}. ${h}</h3><p>${p}</p><ol type="a">${qs.map(q=>`<li>${q}</li>`).join('')}</ol><button class="sbtn" type="button">Lösung</button><div class="sol">${s}</div></div>`).join('');
+
+/* ---------- Lösungen ein-/ausblenden ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('.sbtn');if(!b)return;const s=b.nextElementSibling;const on=s.classList.toggle('on');b.textContent=on?'Lösung verbergen':'Lösung'});
+const all=document.getElementById('allSol');let allOn=false;
+all.addEventListener('click',()=>{allOn=!allOn;document.querySelectorAll('main .sol').forEach(s=>s.classList.toggle('on',allOn));document.querySelectorAll('main .sbtn').forEach(b=>b.textContent=allOn?'Lösung verbergen':'Lösung');all.textContent=allOn?'Alle Lösungen verbergen':'Alle Lösungen zeigen'});
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}}</style>
+</body>
+</html>
