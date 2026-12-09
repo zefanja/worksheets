@@ -280,9 +280,13 @@ function solve(expr){
     const c=op===':'?{n:b.d,d:b.n}:b;
     if(op===':')st.push(fr(a.n,a.d)+opH('*')+fr(c.n,c.d)+'<span class="hint" style="margin-left:8px">(Kehrwert)</span>');
     st.push(fr(`${a.n}·${c.n}`,`${a.d}·${c.d}`));
-    const pn=a.n*c.n,pd=a.d*c.d;res=F(pn,pd);
-    if(res.n!==pn)st.push(fr(pn,pd));
-    st.push(fr(res.n,res.d));
+    // vor dem Multiplizieren über Kreuz kürzen
+    const g1=gcd(a.n,c.d),g2=gcd(c.n,a.d);
+    const an=a.n/g1,cd=c.d/g1,cn=c.n/g2,ad=a.d/g2;
+    if(g1>1||g2>1)st.push(fr(`${an}·${cn}`,`${ad}·${cd}`));
+    const pn=an*cn,pd=ad*cd;res=F(pn,pd);
+    st.push(fr(pn,pd));
+    if(res.n!==pn)st.push(fr(res.n,res.d));
   }
   const last=mixed(res);if(res.n>res.d&&res.d!==1)st.push(last);
   return `<div class="step">${showTask(expr)}${eq}${st.map((s,i)=>(i?eq:'')+s).join('')}</div>`;
