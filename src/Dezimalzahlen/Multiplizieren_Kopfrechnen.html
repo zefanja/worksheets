@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathe-Grid: Dezimalzahlen multiplizieren – Kopfrechnen</title>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']] },
+            chtml: { scale: 1.2 }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg-color: #F0DC82; /* Buff */
+            --card-bg: #ffffff;
+            --accent-color: #2c3e50;
+            --timer-bg: #fff;
+            --timer-alert: #e74c3c;
+            --sol-color: #27ae60;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            height: 70px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            background: rgba(0,0,0,0.05);
+            border-bottom: 3px solid var(--accent-color);
+            box-sizing: border-box;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h1 {
+            font-size: 1.1rem;
+            margin: 0;
+            color: var(--accent-color);
+            max-width: 220px;
+            line-height: 1.1;
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #timer-display {
+            font-family: 'Courier New', monospace;
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: var(--timer-bg);
+            color: var(--accent-color);
+            padding: 2px 15px;
+            border-radius: 8px;
+            border: 3px solid var(--accent-color);
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .controls button {
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 2px solid var(--accent-color);
+            background: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .controls button:hover {
+            background: #eee;
+            transform: scale(1.05);
+        }
+
+        .back-btn {
+            background: var(--accent-color) !important;
+            color: white !important;
+            font-size: 1.2rem !important;
+        }
+
+        main {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(6, 1fr);
+            gap: 10px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .task-card {
+            background: var(--card-bg);
+            border: 3px solid var(--accent-color);
+            border-top-width: 8px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+        }
+
+        .task-card:hover {
+            background-color: #f9f9f9;
+        }
+
+        .task-num {
+            position: absolute;
+            top: 5px;
+            left: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        z-index: 11; }
+
+        .question {
+            font-size: clamp(1rem, 3vh, 2.4rem);
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+
+        .show-sol .question {
+            opacity: 0.2;
+        }
+
+        .solution {
+            position: absolute; inset: 0; border-radius: 9px;
+            background: rgba(255,255,255,0.95);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-size: clamp(1.1rem,3.5vh,2.2rem); color: var(--sol-color); font-weight: bold;
+            text-align: center; padding: 12px; box-sizing: border-box;
+            visibility: hidden; z-index: 10; line-height: 1.4;
+        }
+
+        .sol-step {
+            font-size: 0.6em;
+            font-weight: normal;
+            color: var(--accent-color);
+            opacity: 0.85;
+        }
+
+        .sol-res {
+            font-size: 1.15em;
+        }
+
+        .show-sol .solution {
+            visibility: visible;
+        }
+
+        @media (max-width: 900px) {
+            h1 { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <div class="controls">
+            <button class="back-btn" onclick="history.back()" title="Zurück">←</button>
+        </div>
+        <h1>Dezimalzahlen multiplizieren<br>– Kopfrechnen</h1>
+    </div>
+
+    <div class="timer-container">
+        <div class="controls">
+            <button onclick="adjustTime(-60)">-1m</button>
+        </div>
+        <div id="timer-display">06:00</div>
+        <div class="controls">
+            <button onclick="adjustTime(60)">+1m</button>
+            <button id="startStopBtn" onclick="toggleTimer()">▶ Start</button>
+            <button onclick="resetTimer()">↻</button>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="toggleAllSolutions()">👁 Lösungen</button>
+        <button onclick="toggleFullscreen()">⛶ Fullscreen</button>
+    </div>
+</header>
+
+<main id="task-grid"></main>
+
+<script>
+    // 6 Stufen, aufsteigend – alles im Kopf lösbar.
+    // Lösung zeigt den Rechenweg: ohne Komma rechnen, dann Kommastellen zählen.
+    // hint = interner Fokus der Stufe (Doku, wird nicht angezeigt).
+    const levels = [
+        {
+            hint: "Dezimalzahl · einstellige Zahl",
+            tasks: [
+                { q: "0{,}3 \\cdot 3", s: "3 \\cdot 3 = 9 \\;\\rightarrow\\; 0{,}9", a: "0{,}9" },
+                { q: "1{,}2 \\cdot 4", s: "12 \\cdot 4 = 48 \\;\\rightarrow\\; 4{,}8", a: "4{,}8" },
+                { q: "2{,}1 \\cdot 3", s: "21 \\cdot 3 = 63 \\;\\rightarrow\\; 6{,}3", a: "6{,}3" }
+            ]
+        },
+        {
+            hint: "mit Übertrag, Nullen am Ende streichen",
+            tasks: [
+                { q: "0{,}6 \\cdot 5", s: "6 \\cdot 5 = 30 \\;\\rightarrow\\; 3{,}0", a: "3" },
+                { q: "0{,}7 \\cdot 4", s: "7 \\cdot 4 = 28 \\;\\rightarrow\\; 2{,}8", a: "2{,}8" },
+                { q: "1{,}5 \\cdot 6", s: "15 \\cdot 6 = 90 \\;\\rightarrow\\; 9{,}0", a: "9" }
+            ]
+        },
+        {
+            hint: "zwei Nachkommastellen · ganze Zahl",
+            tasks: [
+                { q: "0{,}12 \\cdot 3", s: "12 \\cdot 3 = 36 \\;\\rightarrow\\; 0{,}36", a: "0{,}36" },
+                { q: "0{,}25 \\cdot 4", s: "25 \\cdot 4 = 100 \\;\\rightarrow\\; 1{,}00", a: "1" },
+                { q: "0{,}08 \\cdot 6", s: "8 \\cdot 6 = 48 \\;\\rightarrow\\; 0{,}48", a: "0{,}48" }
+            ]
+        },
+        {
+            hint: "Dezimalzahl · Dezimalzahl (je 1 Stelle)",
+            tasks: [
+                { q: "0{,}3 \\cdot 0{,}2", s: "3 \\cdot 2 = 6 \\;\\rightarrow\\; 0{,}06", a: "0{,}06" },
+                { q: "0{,}4 \\cdot 0{,}5", s: "4 \\cdot 5 = 20 \\;\\rightarrow\\; 0{,}20", a: "0{,}2" },
+                { q: "1{,}2 \\cdot 0{,}3", s: "12 \\cdot 3 = 36 \\;\\rightarrow\\; 0{,}36", a: "0{,}36" }
+            ]
+        },
+        {
+            hint: "Nullen vorne ergänzen",
+            tasks: [
+                { q: "0{,}2 \\cdot 0{,}04", s: "2 \\cdot 4 = 8 \\;\\rightarrow\\; 0{,}008", a: "0{,}008" },
+                { q: "0{,}05 \\cdot 0{,}3", s: "5 \\cdot 3 = 15 \\;\\rightarrow\\; 0{,}015", a: "0{,}015" },
+                { q: "0{,}6 \\cdot 0{,}05", s: "6 \\cdot 5 = 30 \\;\\rightarrow\\; 0{,}030", a: "0{,}03" }
+            ]
+        },
+        {
+            hint: "gemischt & knifflig",
+            tasks: [
+                { q: "0{,}4 \\cdot 30", s: "4 \\cdot 30 = 120 \\;\\rightarrow\\; 12{,}0", a: "12" },
+                { q: "0{,}25 \\cdot 0{,}4", s: "25 \\cdot 4 = 100 \\;\\rightarrow\\; 0{,}100", a: "0{,}1" },
+                { q: "1{,}5 \\cdot 0{,}06", s: "15 \\cdot 6 = 90 \\;\\rightarrow\\; 0{,}090", a: "0{,}09" }
+            ]
+        }
+    ];
+
+    let timeLeft = 360;
+    let timerInterval = null;
+
+    function initGrid() {
+        const grid = document.getElementById('task-grid');
+        grid.innerHTML = '';
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        let taskIndex = 0;
+
+        levels.forEach((level, levelIdx) => {
+            // Farbverlauf des oberen Randes von hell -> kräftig (Progression sichtbar)
+            const hue = 210; // blaugrau, passend zum Akzent
+            const lightness = 60 - levelIdx * 6; // wird mit jeder Stufe dunkler
+            const topColor = `hsl(${hue}, 40%, ${lightness}%)`;
+
+            level.tasks.forEach((task) => {
+                const card = document.createElement('div');
+                card.className = 'task-card';
+                card.style.borderTopColor = topColor;
+                const letter = alphabet[taskIndex] || (taskIndex + 1);
+
+                card.innerHTML = `
+                    <div class="task-num">${letter}</div>
+                    <div class="question">\\(${task.q}\\)</div>
+                    <div class="solution">
+                        <div class="sol-step">\\(${task.s}\\)</div>
+                        <div class="sol-res">\\(= ${task.a}\\)</div>
+                    </div>
+                `;
+
+                card.onclick = () => card.classList.toggle('show-sol');
+                grid.appendChild(card);
+                taskIndex++;
+            });
+        });
+
+        if (window.MathJax) {
+            MathJax.typesetPromise();
+        }
+    }
+
+    function updateTimerDisplay() {
+        const min = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+        const sec = (timeLeft % 60).toString().padStart(2, '0');
+        const display = document.getElementById('timer-display');
+        display.innerText = `${min}:${sec}`;
+
+        if (timeLeft === 0) {
+            display.style.backgroundColor = 'var(--timer-alert)';
+            display.style.color = 'white';
+        } else {
+            display.style.backgroundColor = 'var(--timer-bg)';
+            display.style.color = 'var(--accent-color)';
+        }
+    }
+
+    function toggleTimer() {
+        const btn = document.getElementById('startStopBtn');
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.innerText = "▶ Start";
+        } else {
+            if (timeLeft <= 0) return;
+            btn.innerText = "Ⅱ Pause";
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    btn.innerText = "▶ Start";
+                }
+            }, 1000);
+        }
+    }
+
+    function resetTimer() {
+        if (timerInterval) toggleTimer();
+        timeLeft = 360;
+        updateTimerDisplay();
+    }
+
+    function adjustTime(amount) {
+        timeLeft = Math.max(0, timeLeft + amount);
+        updateTimerDisplay();
+    }
+
+    function toggleAllSolutions() {
+        const cards = document.querySelectorAll('.task-card');
+        const anyVisible = Array.from(cards).some(c => c.classList.contains('show-sol'));
+        cards.forEach(c => {
+            if (anyVisible) c.classList.remove('show-sol');
+            else c.classList.add('show-sol');
+        });
+    }
+
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+        } else {
+            if (document.exitFullscreen) document.exitFullscreen();
+        }
+    }
+
+    window.onload = () => {
+        initGrid();
+        updateTimerDisplay();
+    };
+</script>
+
+</body>
+</html>
